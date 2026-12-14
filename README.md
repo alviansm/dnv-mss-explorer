@@ -1,6 +1,6 @@
 # DNV-ST-0033 Compliance Matrix & Mind-Map Explorer
 
-Interactive compliance explorer and audit workspace for **DNV-ST-0033** (Maritime Simulator Systems) standards, combining a spatial mind-map canvas with a filterable compliance matrix grid.
+Interactive compliance explorer and audit workspace for rules/regulations in marine engineering, combining a spatial mind-map canvas with a filterable compliance matrix grid.
 
 ## Features
 
@@ -62,7 +62,3 @@ src/
 └── types/
     └── dnv.ts                  # TypeScript definitions for standards and audit records
 ```
-
-## Custom Rule Files
-
-Rule files imported via the navbar must parse to an object containing `standardCode`, `edition`, and a non-empty `sections` array. Each section contains `id`, `title`, optional `parentId` / `simulatorType`, and `items` with per-class requirements for `A`, `B`, `C`, `D`, and `S` (`Full`, `Limited`, `Basic`, `Task-Specific`, or `N/A`).
