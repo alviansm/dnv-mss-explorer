@@ -6,8 +6,37 @@ Guide for authoring `.yaml`, `.yml`, or `.json` rule files for **DNV-ST-0033 Com
 
 ## 1. Supported File Formats
 
-- **YAML** (`.yaml`, `.yml`) — recommended for authoring from requirement tables
-- **JSON** (`.json`) — supported natively; auto-detected if extension omitted
+- **Excel** (`.xlsx`, `.xls`) — recommended for cross-checking & bulk editing in Excel/LibreOffice
+- **CSV** (`.csv`) — flat single-sheet table format
+- **YAML** (`.yaml`, `.yml`) & **JSON** (`.json`) — also supported
+
+Click **XLSX** or **CSV** in top bar anytime to export current rules as an editable spreadsheet.
+
+---
+
+## 1.5 Spreadsheet Columns (`.xlsx` / `.csv`)
+
+### `Clauses` Sheet (or `.csv` root)
+
+| Column | Required | Notes |
+| :--- | :--- | :--- |
+| `standardCode` | No | Read from row 1 (defaults to `"DNV-ST-0033"`) |
+| `edition` | No | Read from row 1 (defaults to `"April 2025"`) |
+| `sectionId` | **Yes** | Section ID (e.g. `"4-2"`) |
+| `sectionParentId` | No | Parent section ID (e.g. `"4"`, blank for top-level) |
+| `sectionTitle` | Recommended | Section title |
+| `simulatorType` | No | Domain tag (`"Bridge"`, `"Machinery"`, `"Cargo"`, `"General"`) |
+| `clauseId` | **Yes** | Globally unique clause ID (e.g. `"4-2.1"`) |
+| `title` | Recommended | Short clause title (≤ 70 chars) |
+| `description` | No | Functional scope summary |
+| `category` | No | `RequirementCategory` enum (defaults to `"General"`) |
+| `A_level` .. `S_level` | **Yes** | `Full`, `Limited`, `Basic`, `Task-Specific`, or `N/A` |
+| `A_criteria` .. `S_criteria` | No | Acceptance criteria text |
+| `A_hardwareNotes` .. `S_hardwareNotes` | No | Optional hardware/console notes |
+
+### Optional `Sections` Sheet (`.xlsx` only)
+
+Columns: `sectionId`, `parentId`, `title`, `simulatorType` — preserves wrapper parent sections that have 0 direct clauses (e.g. `Sec 4`).
 
 ---
 

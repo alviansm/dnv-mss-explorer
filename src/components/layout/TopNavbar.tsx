@@ -13,8 +13,9 @@ import {
   Undo2,
 } from 'lucide-react';
 import {
-  parseRuleDocument,
-  serializeStandardToYaml,
+  exportStandardToCsv,
+  exportStandardToXlsx,
+  parseRuleFile,
 } from '../../lib/ruleLoader';
 import { useComplianceStore } from '../../store/useComplianceStore';
 import type { SimulatorClass, ViewMode } from '../../types/dnv';
@@ -61,8 +62,7 @@ export function TopNavbar() {
     if (!file) return;
 
     try {
-      const text = await file.text();
-      const parsed = parseRuleDocument(text, file.name);
+      const parsed = await parseRuleFile(file);
       setStandard(parsed);
       setLoadError(null);
     } catch (err) {
@@ -72,13 +72,28 @@ export function TopNavbar() {
     }
   };
 
-  const handleDownloadYamlTemplate = () => {
-    const yamlText = serializeStandardToYaml(standard);
-    const blob = new Blob([yamlText], { type: 'text/yaml;charset=utf-8' });
+  const handleDownloadXlsx = () => {
+    const bytes = exportStandardToXlsx(standard);
+    const copy = new Uint8Array(bytes.byteLength);
+    copy.set(bytes);
+    const blob = new Blob([copy], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${standard.standardCode.toLowerCase()}.yaml`;
+    a.download = `${standard.standardCode.toLowerCase()}.xlsx`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleDownloadCsv = () => {
+    const csvText = exportStandardToCsv(standard);
+    const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${standard.standardCode.toLowerCase()}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -176,7 +191,7 @@ export function TopNavbar() {
           <input
             ref={fileInputRef}
             type="file"
-            accept=".yaml,.yml,.json"
+            accept=".xlsx,.xls,.csv,.yaml,.yml,.json"
             onChange={(e) => void handleOpenRuleFile(e)}
             className="hidden"
           />
@@ -184,6 +199,7 @@ export function TopNavbar() {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
+            title="Open .xlsx, .csv, .yaml, or .json rule file"
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700"
           >
             <FolderOpen className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
@@ -192,12 +208,22 @@ export function TopNavbar() {
 
           <button
             type="button"
-            onClick={handleDownloadYamlTemplate}
-            title="Export current rules as YAML template"
+            onClick={handleDownloadXlsx}
+            title="Export current rules as Excel (.xlsx)"
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700"
+          >
+            <Download className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+            XLSX
+          </button>
+
+          <button
+            type="button"
+            onClick={handleDownloadCsv}
+            title="Export current rules as CSV (.csv)"
             className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700"
           >
             <Download className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-400" />
-            YAML
+            CSV
           </button>
 
           <button
