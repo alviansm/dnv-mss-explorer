@@ -1,5 +1,11 @@
 import { Handle, Position, type NodeProps } from '@xyflow/react';
-import { BookOpen, ChevronDown, ChevronRight, Layers } from 'lucide-react';
+import {
+  ArrowUpRight,
+  BookOpen,
+  ChevronDown,
+  ChevronRight,
+  Layers,
+} from 'lucide-react';
 import type { RequirementLevel, SimulatorClass } from '../../types/dnv';
 import type {
   ClauseNodeData,
@@ -48,15 +54,18 @@ export function RootRuleNode({ data }: NodeProps) {
       <div className="mb-1.5 flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-blue-50 uppercase dark:bg-blue-500/20 dark:text-blue-200">
           <BookOpen className="h-3 w-3" />
-          Central Rule
+          {d.isFocusedSection ? 'Focused Node' : 'Central Rule'}
         </span>
-        <span className="rounded bg-emerald-400/20 px-2 py-0.5 text-[11px] font-medium text-emerald-100 dark:bg-emerald-500/20 dark:text-emerald-300">
+        <span className="max-w-[110px] truncate rounded bg-emerald-400/20 px-2 py-0.5 text-[11px] font-medium text-emerald-100 dark:bg-emerald-500/20 dark:text-emerald-300">
           {d.edition}
         </span>
       </div>
-      <div className="text-lg font-bold tracking-tight">{d.standardCode}</div>
+      <div className="line-clamp-2 text-base font-bold tracking-tight">
+        {d.standardCode}
+      </div>
       <div className="mt-1 text-xs text-blue-100/90 dark:text-zinc-400">
-        {d.sectionCount} domains &middot; {d.clauseCount} clauses
+        {d.sectionCount > 0 ? `${d.sectionCount} sub-sections · ` : ''}
+        {d.clauseCount} clauses
       </div>
     </div>
   );
@@ -68,7 +77,10 @@ export function SectionNoteNode({ data }: NodeProps) {
   const sourcePos = d.side === 'right' ? Position.Right : Position.Left;
 
   return (
-    <div className="w-[230px] rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-md transition-all hover:border-slate-300 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900/95 dark:hover:border-zinc-700">
+    <div
+      onClick={() => d.onFocusSection(d.section.id)}
+      className="w-[230px] cursor-pointer rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-md transition-all hover:border-blue-400 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900/95 dark:hover:border-blue-500/60"
+    >
       <Handle
         type="target"
         position={targetPos}
@@ -84,28 +96,39 @@ export function SectionNoteNode({ data }: NodeProps) {
           <Layers className="h-3 w-3 text-blue-600 dark:text-blue-400" />
           Sec {d.section.id}
         </span>
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            d.onToggleCollapse(d.section.id);
-          }}
-          title={d.collapsed ? 'Expand clauses' : 'Collapse clauses'}
-          className="rounded p-0.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
-        >
-          {d.collapsed ? (
-            <ChevronRight className="h-4 w-4" />
-          ) : (
-            <ChevronDown className="h-4 w-4" />
-          )}
-        </button>
+        {d.drillDownRequired ? (
+          <span className="inline-flex items-center gap-1 rounded bg-blue-50 px-2 py-0.5 text-[10px] font-semibold text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+            Open
+            <ArrowUpRight className="h-3 w-3" />
+          </span>
+        ) : (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              d.onToggleCollapse(d.section.id);
+            }}
+            title={d.collapsed ? 'Expand clauses' : 'Collapse clauses'}
+            className="rounded p-0.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+          >
+            {d.collapsed ? (
+              <ChevronRight className="h-4 w-4" />
+            ) : (
+              <ChevronDown className="h-4 w-4" />
+            )}
+          </button>
+        )}
       </div>
       <div className="line-clamp-2 text-xs font-semibold text-slate-900 dark:text-zinc-100">
         {d.section.title}
       </div>
       <div className="mt-1.5 flex items-center justify-between text-[11px] text-slate-500 dark:text-zinc-400">
         <span>{d.section.simulatorType ?? 'General'}</span>
-        <span>{d.section.items.length} notes</span>
+        <span>
+          {d.childSectionCount > 0
+            ? `${d.childSectionCount} tables · ${d.totalClauseCount} notes`
+            : `${d.totalClauseCount} notes`}
+        </span>
       </div>
     </div>
   );

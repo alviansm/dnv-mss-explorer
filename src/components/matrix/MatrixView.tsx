@@ -5,7 +5,7 @@ import {
   getCoreRowModel,
   useReactTable,
 } from '@tanstack/react-table';
-import { ArrowLeftRight } from 'lucide-react';
+import { ArrowLeftRight, X } from 'lucide-react';
 import {
   getAuditStatus,
   useComplianceStore,
@@ -42,10 +42,12 @@ export function MatrixView() {
     diffOnly,
     searchQuery,
     activeNodeId,
+    focusedSectionId,
     auditRecords,
     setDiffClasses,
     setDiffOnly,
     setActiveNodeId,
+    setFocusedSectionId,
     updateAuditRecord,
   } = useComplianceStore();
 
@@ -53,7 +55,27 @@ export function MatrixView() {
     const q = searchQuery.trim().toLowerCase();
     const rows: FlatRow[] = [];
 
+    let allowedSectionIds: Set<string> | null = null;
+    if (focusedSectionId) {
+      allowedSectionIds = new Set<string>([focusedSectionId]);
+      let added = true;
+      while (added) {
+        added = false;
+        for (const s of standard.sections) {
+          if (
+            s.parentId &&
+            allowedSectionIds.has(s.parentId) &&
+            !allowedSectionIds.has(s.id)
+          ) {
+            allowedSectionIds.add(s.id);
+            added = true;
+          }
+        }
+      }
+    }
+
     for (const section of standard.sections) {
+      if (allowedSectionIds && !allowedSectionIds.has(section.id)) continue;
       for (const item of section.items) {
         if (diffOnly) {
           const [c1, c2] = diffClasses;
@@ -79,7 +101,7 @@ export function MatrixView() {
       }
     }
     return rows;
-  }, [standard, diffOnly, diffClasses, searchQuery]);
+  }, [standard, focusedSectionId, diffOnly, diffClasses, searchQuery]);
 
   const columns = useMemo(
     () => [
@@ -170,6 +192,16 @@ export function MatrixView() {
           <span className="font-semibold text-slate-800 dark:text-zinc-200">
             {data.length} clauses
           </span>
+          {focusedSectionId && (
+            <button
+              type="button"
+              onClick={() => setFocusedSectionId(null)}
+              className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-700 hover:bg-blue-100 dark:bg-blue-500/15 dark:text-blue-300 dark:hover:bg-blue-500/25"
+            >
+              Sec {focusedSectionId}
+              <X className="h-3 w-3" />
+            </button>
+          )}
           <span>&middot;</span>
           <ArrowLeftRight className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-400" />
           <span>Compare:</span>

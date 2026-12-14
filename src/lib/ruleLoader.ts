@@ -45,7 +45,10 @@ function normalizeItem(raw: unknown, sectionId: string, index: number): Requirem
     throw new Error(`Invalid item at section "${sectionId}" index ${index}`);
   }
   const obj = raw as Record<string, unknown>;
-  const id = typeof obj.id === 'string' && obj.id.trim() ? obj.id.trim() : `${sectionId}.${index + 1}`;
+  const id =
+    typeof obj.id === 'string' || typeof obj.id === 'number'
+      ? String(obj.id).trim() || `${sectionId}.${index + 1}`
+      : `${sectionId}.${index + 1}`;
   const title = typeof obj.title === 'string' && obj.title.trim() ? obj.title.trim() : `Clause ${id}`;
   const description = typeof obj.description === 'string' ? obj.description : '';
   const category =
@@ -65,7 +68,10 @@ function normalizeItem(raw: unknown, sectionId: string, index: number): Requirem
 
   return {
     id,
-    sectionId: typeof obj.sectionId === 'string' ? obj.sectionId : sectionId,
+    sectionId:
+      typeof obj.sectionId === 'string' || typeof obj.sectionId === 'number'
+        ? String(obj.sectionId)
+        : sectionId,
     title,
     description,
     category,
@@ -78,9 +84,15 @@ function normalizeSection(raw: unknown, index: number): StandardSection {
     throw new Error(`Invalid section at index ${index}`);
   }
   const obj = raw as Record<string, unknown>;
-  const id = typeof obj.id === 'string' && obj.id.trim() ? obj.id.trim() : `${index + 1}`;
+  const id =
+    typeof obj.id === 'string' || typeof obj.id === 'number'
+      ? String(obj.id).trim() || `${index + 1}`
+      : `${index + 1}`;
   const title = typeof obj.title === 'string' && obj.title.trim() ? obj.title.trim() : `Section ${id}`;
-  const parentId = typeof obj.parentId === 'string' ? obj.parentId : null;
+  const parentId =
+    typeof obj.parentId === 'string' || typeof obj.parentId === 'number'
+      ? String(obj.parentId)
+      : null;
   const simulatorType = typeof obj.simulatorType === 'string' ? obj.simulatorType : undefined;
 
   const rawItems = Array.isArray(obj.items) ? obj.items : [];

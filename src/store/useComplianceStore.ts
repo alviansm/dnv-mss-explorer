@@ -39,6 +39,7 @@ interface ComplianceState {
   diffOnly: boolean;
   searchQuery: string;
   activeNodeId: string | null;
+  focusedSectionId: string | null;
   auditRecords: Record<string, ItemAuditRecord>;
   nodePositions: NodePositionMap;
   showCanvasGrid: boolean;
@@ -56,6 +57,7 @@ interface ComplianceState {
   setDiffOnly: (diffOnly: boolean) => void;
   setSearchQuery: (query: string) => void;
   setActiveNodeId: (id: string | null) => void;
+  setFocusedSectionId: (id: string | null) => void;
   toggleCanvasGrid: () => void;
   commitNodePositions: (nextPositions: NodePositionMap) => void;
   resetLayoutPositions: () => void;
@@ -113,6 +115,7 @@ export const useComplianceStore = create<ComplianceState>((set, get) => ({
   diffOnly: false,
   searchQuery: '',
   activeNodeId: null,
+  focusedSectionId: null,
   auditRecords: {},
   nodePositions: {},
   showCanvasGrid: true,
@@ -136,6 +139,7 @@ export const useComplianceStore = create<ComplianceState>((set, get) => ({
     set({
       standard,
       activeNodeId: null,
+      focusedSectionId: null,
       nodePositions: {},
       past: [],
       future: [],
@@ -156,6 +160,8 @@ export const useComplianceStore = create<ComplianceState>((set, get) => ({
   setSearchQuery: (searchQuery) => set({ searchQuery }),
 
   setActiveNodeId: (activeNodeId) => set({ activeNodeId }),
+
+  setFocusedSectionId: (focusedSectionId) => set({ focusedSectionId }),
 
   toggleCanvasGrid: () => set((s) => ({ showCanvasGrid: !s.showCanvasGrid })),
 
