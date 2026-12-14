@@ -1,0 +1,178 @@
+{
+  "standardCode": "DNV-ST-0033",
+  "edition": "April 2025",
+  "sections": [
+    {
+      "id": "2",
+      "parentId": null,
+      "title": "General Requirements & Instructor Capabilities",
+      "simulatorType": "General",
+      "items": [
+        {
+          "id": "2.1.1",
+          "sectionId": "2",
+          "title": "Instructor Control & Monitoring Station",
+          "description": "Instructor facility to initialize, control, monitor, and record exercises.",
+          "category": "Instructor Station",
+          "classes": {
+            "A": { "level": "Full", "criteria": "Dedicated instructor room with unhindered view of simulator space, multi-station override, full dynamic injection, and automated debrief logging.", "hardwareNotes": "Physical separate console with multi-monitor array." },
+            "B": { "level": "Full", "criteria": "Dedicated instructor workstation, dynamic exercise injection, recording, and freeze/playback capabilities.", "hardwareNotes": "Isolated console setup." },
+            "C": { "level": "Limited", "criteria": "Integrated or adjacent workstation permitting scenario initiation, variable alteration, and completion monitoring.", "hardwareNotes": "Co-located desktop setup acceptable." },
+            "D": { "level": "Basic", "criteria": "Local software controls allowing session start, stop, reset, and basic parameter adjustments." },
+            "S": { "level": "Task-Specific", "criteria": "Control facilities tailored strictly to the specified specialized training objectives." }
+          }
+        },
+        {
+          "id": "2.2.1",
+          "sectionId": "2",
+          "title": "Environmental Condition Generation",
+          "description": "Simulation of wind, sea state, current, tidal stream, and visibility degradation.",
+          "category": "Operating Environment",
+          "classes": {
+            "A": { "level": "Full", "criteria": "Real-time non-linear hydrodynamic interaction with current, shallow water, wind forces, and customizable irregular wave spectra." },
+            "B": { "level": "Full", "criteria": "Configurable wind velocity, direction, uniform sea states, and variable tidal currents." },
+            "C": { "level": "Limited", "criteria": "Pre-configured environmental presets with uniform wind and current vectors." },
+            "D": { "level": "Basic", "criteria": "Fixed environmental presets affecting primary motion vectors." },
+            "S": { "level": "Task-Specific", "criteria": "Environmental parameters matching the defined operational envelope of the training module." }
+          }
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "parentId": null,
+      "title": "Navigational Bridge & Deck Operations",
+      "simulatorType": "Bridge",
+      "items": [
+        {
+          "id": "3.1.1",
+          "sectionId": "3",
+          "title": "Field of View & Visual Scene Projection",
+          "description": "Visual presentation of the surrounding marine environment from the conning position.",
+          "category": "Physical Realism",
+          "classes": {
+            "A": { "level": "Full", "criteria": "Continuous horizontal field of view of minimum 240 degrees (360 degrees recommended), minimum 24 Hz update rate, high-resolution visual horizon.", "hardwareNotes": "Cylindrical projection system or multi-channel seamless display system." },
+            "B": { "level": "Limited", "criteria": "Horizontal field of view of not less than 120 degrees continuously visible from steering/conning position.", "hardwareNotes": "Multi-monitor visual surround arrangement." },
+            "C": { "level": "Basic", "criteria": "Minimum 45 degrees horizontal field of view or single monitor displaying forward horizon view." },
+            "D": { "level": "N/A", "criteria": "Visual presentation not required unless specifically associated with task." },
+            "S": { "level": "Task-Specific", "criteria": "Visual display optimized strictly for the certified specialized operation." }
+          }
+        },
+        {
+          "id": "3.2.1",
+          "sectionId": "3",
+          "title": "Manoeuvring Hydrodynamics & Vessel Dynamics",
+          "description": "Mathematical modeling of 6-DOF vessel hydrodynamics, propulsion, and rudder responses.",
+          "category": "Behavioral Realism",
+          "classes": {
+            "A": { "level": "Full", "criteria": "Validated 6-DOF dynamic model responding accurately to squat, bank suction, ship-to-ship interaction, tug forces, and anchor dynamics.", "hardwareNotes": "Real-time computation server with certified validation datasets." },
+            "B": { "level": "Limited", "criteria": "3-DOF to 6-DOF mathematical model reflecting maneuvering behavior, basic shallow water effects, and wind drift." },
+            "C": { "level": "Basic", "criteria": "Standard response curves for heading, speed changes, acceleration, and coast-down." },
+            "D": { "level": "Basic", "criteria": "Linear simplified rate of turn and speed responses." },
+            "S": { "level": "Task-Specific", "criteria": "Hydrodynamic validation strictly aligned with target vessel performance envelope." }
+          }
+        },
+        {
+          "id": "3.3.1",
+          "sectionId": "3",
+          "title": "Bridge Hardware Consoles & Ergonomics",
+          "description": "Physical arrangement and physical controls of steering wheel, throttles, thrusters, and radar.",
+          "category": "Physical Realism",
+          "classes": {
+            "A": { "level": "Full", "criteria": "Full-mission physical bridge replication adhering to maritime ergonomic standards. Dedicated physical levers, indicators, alarms, and communication panels.", "hardwareNotes": "Hardware console with actual marine equipment handles and tactile switches." },
+            "B": { "level": "Limited", "criteria": "Partially replicated console with primary physical controls (helm, engine telegraph, basic alarms) supplemented by touch/screen controls." },
+            "C": { "level": "Basic", "criteria": "Desktop controls, commercial off-the-shelf joysticks or keyboard/mouse operational interfaces." },
+            "D": { "level": "Basic", "criteria": "Screen-based soft-panels or generic input peripherals." },
+            "S": { "level": "Task-Specific", "criteria": "Consoles and input hardware matching the real operational station under test." }
+          }
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "parentId": null,
+      "title": "Machinery Systems & Engine Control Room",
+      "simulatorType": "Machinery",
+      "items": [
+        {
+          "id": "4.1.1",
+          "sectionId": "4",
+          "title": "Main Propulsion Engine Thermodynamic Modeling",
+          "description": "Simulation of main engine combustion, turbocharging, cooling, and lube oil dynamics.",
+          "category": "Behavioral Realism",
+          "classes": {
+            "A": { "level": "Full", "criteria": "Dynamic thermodynamic state equations calculating pressures, temperatures, fluid transfers, and degradation states in real time under transient loads." },
+            "B": { "level": "Limited", "criteria": "Steady-state and simplified dynamic thermodynamic representations matching engine load envelopes." },
+            "C": { "level": "Basic", "criteria": "Parametric lookup tables mapping throttle position to RPM, exhaust temperatures, and primary alarms." },
+            "D": { "level": "N/A", "criteria": "Machinery thermodynamics not in verification scope." },
+            "S": { "level": "Task-Specific", "criteria": "Modeling focused on the specific propulsion topology (e.g., dual-fuel, battery hybrid)." }
+          }
+        },
+        {
+          "id": "4.2.1",
+          "sectionId": "4",
+          "title": "Electrical Power Generation & Switchboard Management",
+          "description": "Diesel generators, shaft generators, synchronizing, load sharing, and blackout behavior.",
+          "category": "Behavioral Realism",
+          "classes": {
+            "A": { "level": "Full", "criteria": "Full simulation of electrical network including bus frequency transients, automatic voltage regulators, breaker tripping, synchronization, and realistic recovery from total blackout." },
+            "B": { "level": "Full", "criteria": "Full simulation of multi-generator synchronizing, automated load shedding, and blackout recovery logic." },
+            "C": { "level": "Limited", "criteria": "Basic generator on/off-line switching, simplified load balancing, and manual blackout reset." },
+            "D": { "level": "N/A", "criteria": "Not applicable." },
+            "S": { "level": "Task-Specific", "criteria": "Power architecture matching the vessel electrical single-line diagram." }
+          }
+        },
+        {
+          "id": "4.3.1",
+          "sectionId": "4",
+          "title": "Engine Control Console & Mimic Displays",
+          "description": "Physical switchboards, mimic panels, telegraph interfaces, and alarm acknowledgement displays.",
+          "category": "Physical Realism",
+          "classes": {
+            "A": { "level": "Full", "criteria": "Physical main switchboard, physical control desk with real gauges, physical emergency stops, and dedicated automation monitoring consoles.", "hardwareNotes": "Walk-in dedicated Engine Control Room setup." },
+            "B": { "level": "Limited", "criteria": "Multi-monitor workstation displaying interactive system mimic diagrams with physical throttle and key interface switches." },
+            "C": { "level": "Basic", "criteria": "Desktop computer screen displaying software mimics with mouse/keyboard interaction." },
+            "D": { "level": "Basic", "criteria": "Screen-based schematic representation." },
+            "S": { "level": "Task-Specific", "criteria": "Custom hardware interface matching target equipment." }
+          }
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "parentId": null,
+      "title": "Cargo Handling & Liquid Operations",
+      "simulatorType": "Cargo",
+      "items": [
+        {
+          "id": "5.1.1",
+          "sectionId": "5",
+          "title": "Liquid Cargo Pumping & Hydraulic Piping Dynamics",
+          "description": "Calculations of pressure heads, cavitation, friction losses, and tank ullage tracking.",
+          "category": "Behavioral Realism",
+          "classes": {
+            "A": { "level": "Full", "criteria": "Transient hydraulic fluid modeling simulating pressure surges (water hammer), vapor pressures, stripping eductors, and cargo heating transfers." },
+            "B": { "level": "Limited", "criteria": "Dynamic pressure balance and flow rate modeling for loading, discharging, and ballast exchange." },
+            "C": { "level": "Basic", "criteria": "Simplified volume accumulation based on pump delivery rates and valve open percentages." },
+            "D": { "level": "N/A", "criteria": "Cargo hydraulics not in scope." },
+            "S": { "level": "Task-Specific", "criteria": "Specific cargo type kinetics (e.g., LNG cryogenic boil-off gas handling)." }
+          }
+        },
+        {
+          "id": "5.2.1",
+          "sectionId": "5",
+          "title": "Cargo Control Room (CCR) Workstation Setup",
+          "description": "Arrangement of cargo monitoring system, tank level indicators, emergency shutdown (ESD).",
+          "category": "Physical Realism",
+          "classes": {
+            "A": { "level": "Full", "criteria": "Dedicated Cargo Control Room environment, integrated ESD trip switches, real-time load computer integration, and communication lines with bridge/deck.", "hardwareNotes": "Dedicated physical consoles replicating tanker/gas carrier CCR." },
+            "B": { "level": "Limited", "criteria": "Workstation console with dual-screen cargo mimic, emergency shutdown switches, and alarm printer simulation." },
+            "C": { "level": "Basic", "criteria": "Desktop screen setup running cargo management mimic software." },
+            "D": { "level": "N/A", "criteria": "Not applicable." },
+            "S": { "level": "Task-Specific", "criteria": "Replication of specialized cargo control consoles." }
+          }
+        }
+      ]
+    }
+  ]
+}

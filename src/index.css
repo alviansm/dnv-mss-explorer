@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+  }
+}
+
+/* Override React Flow CSS variables explicitly by .dark class so OS dark mode never leaks into light mode */
+.react-flow {
+  color-scheme: light;
+  --xy-background-color: #f8fafc;
+  --xy-minimap-background-color: #ffffff;
+  --xy-minimap-mask-background-color: rgba(241, 245, 249, 0.7);
+  --xy-controls-button-background-color: #ffffff;
+  --xy-controls-button-background-color-hover: #f1f5f9;
+  --xy-controls-button-color: #334155;
+  --xy-controls-button-border-color: #e2e8f0;
+}
+
+.dark .react-flow {
+  color-scheme: dark;
+  --xy-background-color: #09090b;
+  --xy-minimap-background-color: #18181b;
+  --xy-minimap-mask-background-color: rgba(9, 9, 11, 0.7);
+  --xy-controls-button-background-color: #18181b;
+  --xy-controls-button-background-color-hover: #27272a;
+  --xy-controls-button-color: #e4e4e7;
+  --xy-controls-button-border-color: #27272a;
+}
